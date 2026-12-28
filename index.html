@@ -7,7 +7,7 @@
 <meta name="description" content="Vende, controla tu inventario y cuadra tu caja desde el celular, incluso sin Internet. Pruébalo 15 días gratis.">
 <meta property="og:title" content="Cajazo: ventas, inventario y caja para tu negocio">
 <meta property="og:description" content="Funciona sin Internet. Pruébalo 15 días gratis.">
-<meta property="og:image" content="img/compartir.png">
+<meta property="og:image" content="https://cajazo.runia-software.workers.dev/img/compartir.png">
 <meta name="theme-color" content="#3db9ff">
 <link rel="icon" href="img/icono.png">
 <link rel="stylesheet" href="cajazo.css">
@@ -50,17 +50,17 @@
 
   <section class="planes ancho" id="planes">
     <h2>Planes</h2>
-    <p class="guia">Prueba todo por 15 días y después elige tu plan. Como invitado puedes seguir en el modo gratis.</p>
+    <p class="guia">Prueba todo por 15 días. Después eliges un plan o sigues en el modo gratis.</p>
     <div class="boletas" id="lista" aria-live="polite" aria-busy="true">
       <div class="boleta"><article>
         <h3>Modo gratis</h3><p class="precio">S/ 0.00</p><p class="cada">sin fecha de término</p>
         <dl><div><dt>Ventas</dt><dd>3 al día</dd></div><div><dt>Productos</dt><dd>10</dd></div><div><dt>Cuenta</dt><dd>no necesita</dd></div></dl>
-        <p class="detalle">Para conocer Cajazo entrando como invitado.</p>
+        <p class="detalle">Tus datos siguen contigo y puedes activar un plan cuando quieras.</p>
       </article></div>
       <div class="boleta espera" id="estado"><article><h3 id="estado-titulo">Buscando los planes</h3><p class="detalle" id="estado-texto">Tarda unos segundos.</p>
         <p class="pie"><button class="boton suave" id="otra-vez" hidden>Volver a intentar</button></p></article></div>
     </div>
-    <noscript><p>Activa JavaScript para ver los precios, o escríbenos a runia.software@gmail.com.</p></noscript>
+    <noscript><p>Activa JavaScript para ver los precios, o escríbenos por <a href="https://wa.me/51942833044">WhatsApp</a>.</p></noscript>
 
     <h3 class="titulo-pasos">Cómo activar tu plan</h3>
     <ol class="pasos">
@@ -74,20 +74,21 @@
     <h2>Preguntas frecuentes</h2>
     <div>
       <details><summary>¿Necesito Internet para vender?</summary><p>No. Vendes y controlas tu stock sin conexión. Solo hace falta conectarse de vez en cuando para comprobar tu plan.</p></details>
-      <details><summary>¿Pierdo mis datos si se vence mi plan?</summary><p>No. Puedes ver y exportar todo lo que registraste. Para hacer ventas nuevas con tu cuenta, renuevas tu plan.</p></details>
+      <details><summary>¿Pierdo mis datos si se vence mi plan?</summary><p>No. Puedes ver y exportar todo lo que registraste. Sigues en el modo gratis, con hasta 3 ventas al día, hasta que renueves.</p></details>
       <details><summary>¿En cuántos equipos lo puedo usar?</summary><p>Cada plan indica cuántos equipos incluye. Si cambias de celular, escríbenos y te ayudamos a pasar tu plan.</p></details>
+      <details open><summary>¿Qué datos usa el inicio de sesión con Google?</summary><p>Solo tu nombre, tu correo y tu foto, para crear tu cuenta y reconocerte al entrar. Cajazo no lee tus correos, contactos ni archivos. Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
       <details><summary>¿Emite boletas o facturas electrónicas?</summary><p>No. Los comprobantes de Cajazo son internos y no reemplazan a los electrónicos.</p></details>
     </div>
   </section>
 </main>
 
 <footer><div class="toldo" aria-hidden="true"></div><div class="ancho"><p><strong>Cajazo</strong> es un producto de Runia.</p>
-  <p><a href="mailto:runia.software@gmail.com">runia.software@gmail.com</a><a href="privacidad.html">Privacidad</a></p></div></footer>
+  <p><a href="mailto:runia.software@gmail.com">runia.software@gmail.com</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></p></div></footer>
 
 <script>
 // ── Lo único que necesitas cambiar ──────────────────────────────
 const AJUSTES = {
-  whatsapp: '',   // con código de país y sin espacios, ej. 519XXXXXXXX. Vacío: usa el correo.
+  whatsapp: '51942833044',   // con código de país y sin espacios. Vacío: usa el correo.
   descarga: '',   // enlace de Google Play cuando esté publicada. Vacío: no se muestra el botón.
   correo: 'runia.software@gmail.com',
   planes: 'https://runia-api.up.railway.app/api/v1/app/plans?product=cajazo',
@@ -148,11 +149,19 @@ async function leer() {
   }
   return null;
 }
+// Se guardan una hora para no despertar al servidor en cada visita.
+function guardados() {
+  try {
+    const g = JSON.parse(localStorage.getItem('planes'));
+    return g && Date.now() - g.hora < 3600e3 ? g.planes : null;
+  } catch { return null; }
+}
 async function mostrar() {
   const lista = $('lista');
   lista.setAttribute('aria-busy', 'true'); $('otra-vez').hidden = true;
   $('estado-titulo').textContent = 'Buscando los planes'; $('estado-texto').textContent = 'Tarda unos segundos.';
-  const planes = await leer();
+  const planes = guardados() ?? await leer();
+  if (planes?.length) try { localStorage.setItem('planes', JSON.stringify({ hora: guardados() ? JSON.parse(localStorage.getItem('planes')).hora : Date.now(), planes })); } catch { /* Sin espacio o bloqueado. */ }
   lista.setAttribute('aria-busy', 'false');
   if (planes?.length) { $('estado').remove(); lista.append(...planes.map(boleta)); return; }
   $('estado-titulo').textContent = planes ? 'Pregunta por tu plan' : 'No pudimos cargar los precios';
@@ -160,7 +169,12 @@ async function mostrar() {
   $('otra-vez').hidden = !!planes;
 }
 $('otra-vez').onclick = mostrar;
-mostrar();
+// Solo se piden cuando la persona se acerca a esta parte.
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((vistos, ojo) => {
+    if (vistos.some((v) => v.isIntersecting)) { ojo.disconnect(); mostrar(); }
+  }, { rootMargin: '500px' }).observe($('planes'));
+} else mostrar();
 </script>
 </body>
 </html>
