@@ -1,8 +1,166 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cajazo: ventas e inventario</title><meta name="description" content="Punto de venta e inventario para bodegas y tiendas."><link rel="icon" href="icono.png"><style>@font-face{font-family:T;src:url(titulo.ttf)}@font-face{font-family:X;src:url(texto.ttf)}
-*{margin:0;box-sizing:border-box}body{font:17px/1.6 X,sans-serif;color:#06263f;background:#f4fbff}a{color:#0067ac}h1,h2{font-family:T;line-height:1.12}
-.toldo{height:150px;background:repeating-linear-gradient(90deg,#3db9ff 0 44px,#fff 44px 88px,#06263f 88px 132px,#fff 132px 176px);border-top:12px solid #06263f;-webkit-mask:radial-gradient(22px 20px at 22px calc(100% - 20px),#000 98%,#0000) 0 0/44px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 20px) no-repeat;mask:radial-gradient(22px 20px at 22px calc(100% - 20px),#000 98%,#0000) 0 0/44px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 20px) no-repeat}
-main{max-width:980px;margin:auto;padding:48px 24px}footer{max-width:980px;margin:auto;padding:28px 24px 48px;border-top:1px solid #cfe0eb;color:#4a6479;font-size:15px}h1{font-size:clamp(60px,13vw,112px);letter-spacing:-.045em}.l{font-size:21px;max-width:560px;margin:14px 0 36px}.f{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px}.f img{width:100%;border-radius:18px;border:1px solid #cfe0eb;display:block}h2{font-size:30px;margin:38px 0 12px}p,li{max-width:680px}@media(max-width:620px){.f{display:flex;overflow-x:auto}.f img{width:230px;flex:none}}</style></head><body><div class="toldo"></div><main><h1>Cajazo</h1><p class="l">Vende, cobra y controla el stock de tu bodega o tienda desde el celular, incluso sin Internet.</p>
-<div class="f"><img src="ventas.jpg" alt="Punto de venta de Cajazo"><img src="inventario.jpg" alt="Inventario de Cajazo"><img src="reportes.jpg" alt="Reportes de Cajazo"></div>
-<h2>Qué puedes hacer</h2><ul><li>Vender escaneando códigos de barras con la cámara.</li><li>Cobrar en efectivo, con otros medios de pago o al crédito.</li><li>Controlar productos, variantes, lotes y vencimientos.</li><li>Abrir y cerrar caja, y ver reportes de tus ventas.</li><li>Generar recibos en PDF y guardar copias de seguridad.</li></ul>
-<h2>Inicio de sesión con Google</h2><p>Cajazo usa tu nombre, correo y foto de perfil de Google solo para crear tu cuenta y reconocerte al entrar. No accede a tus correos, contactos ni archivos. Lee la <a href="privacidad.html">Política de privacidad</a>.</p></main><footer>Cajazo es una aplicación de Runia. Contacto: <a href="mailto:runia.software@gmail.com">runia.software@gmail.com</a><br><a href="index.html">Inicio</a> &nbsp; <a href="privacidad.html">Política de privacidad</a></footer></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cajazo: ventas, inventario y caja para tu negocio</title>
+<meta name="description" content="Vende, controla tu inventario y cuadra tu caja desde el celular, incluso sin Internet. Pruébalo 15 días gratis.">
+<meta property="og:title" content="Cajazo: ventas, inventario y caja para tu negocio">
+<meta property="og:description" content="Funciona sin Internet. Pruébalo 15 días gratis.">
+<meta property="og:image" content="img/compartir.png">
+<meta name="theme-color" content="#3db9ff">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="cajazo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="./"><img src="img/icono.png" alt="" width="40" height="40">Cajazo</a>
+    <nav aria-label="Principal"><a href="#funciones">Funciones</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
+  </div>
+</header>
+<div class="toldo" aria-hidden="true"></div>
+
+<main id="contenido">
+  <section class="portada ancho">
+    <div>
+      <h1>Tu tienda ordenada, desde el celular</h1>
+      <p class="guia">Cobra, controla tu stock y cuadra tu caja. Sigue funcionando cuando se va el Internet.</p>
+      <p class="acciones"><a class="boton" data-descarga hidden>Descargar Cajazo</a><a class="boton" href="#planes" data-ver-planes>Ver planes</a><a class="boton suave" data-contacto="Hola, quiero saber más sobre Cajazo.">Escríbenos</a></p>
+      <p class="nota">Los primeros 15 días son gratis y con todas las funciones.</p>
+    </div>
+    <figure class="celular"><img src="img/ventas.webp" width="720" height="1280" alt="Punto de venta de Cajazo con productos, precios y stock"></figure>
+  </section>
+
+  <section class="funciones" id="funciones">
+    <div class="ancho">
+      <h2>Lo que haces todos los días, en un solo lugar</h2>
+      <div class="vitrina">
+        <article><figure class="celular corto"><img loading="lazy" src="img/inventario.webp" width="720" height="1280" alt="Inventario con existencias y lotes"></figure>
+          <h3>Inventario</h3><p>Productos con foto, código de barras, variantes, lotes y vencimientos. Te avisa cuando algo se está acabando.</p></article>
+        <article><figure class="celular corto"><img loading="lazy" src="img/caja.webp" width="720" height="1280" alt="Cuadre de caja con el efectivo esperado"></figure>
+          <h3>Caja</h3><p>Abre tu turno, registra ingresos y retiros, y al cerrar compara lo contado con lo que debería haber.</p></article>
+        <article><figure class="celular corto"><img loading="lazy" src="img/reportes.webp" width="720" height="1280" alt="Reportes de ventas y ganancia"></figure>
+          <h3>Reportes</h3><p>Mira cuánto vendiste, cuánto ganaste y con qué te pagaron: efectivo, Yape, Plin o tarjeta.</p></article>
+      </div>
+      <p class="ademas">También puedes vender a crédito y anotar abonos, hacer cotizaciones, vender por peso y usar impresoras de recibos.</p>
+    </div>
+  </section>
+
+  <section class="planes ancho" id="planes">
+    <h2>Planes</h2>
+    <p class="guia">Prueba todo por 15 días y después elige tu plan. Como invitado puedes seguir en el modo gratis.</p>
+    <div class="boletas" id="lista" aria-live="polite" aria-busy="true">
+      <div class="boleta"><article>
+        <h3>Modo gratis</h3><p class="precio">S/ 0.00</p><p class="cada">sin fecha de término</p>
+        <dl><div><dt>Ventas</dt><dd>3 al día</dd></div><div><dt>Productos</dt><dd>10</dd></div><div><dt>Cuenta</dt><dd>no necesita</dd></div></dl>
+        <p class="detalle">Para conocer Cajazo entrando como invitado.</p>
+      </article></div>
+      <div class="boleta espera" id="estado"><article><h3 id="estado-titulo">Buscando los planes</h3><p class="detalle" id="estado-texto">Tarda unos segundos.</p>
+        <p class="pie"><button class="boton suave" id="otra-vez" hidden>Volver a intentar</button></p></article></div>
+    </div>
+    <noscript><p>Activa JavaScript para ver los precios, o escríbenos a runia.software@gmail.com.</p></noscript>
+
+    <h3 class="titulo-pasos">Cómo activar tu plan</h3>
+    <ol class="pasos">
+      <li><strong>Pide tu plan</strong>Elígelo aquí y escríbenos.</li>
+      <li><strong>Recibe tu clave</strong>Te la enviamos cuando se confirme el pago.</li>
+      <li><strong>Escríbela en Cajazo</strong>Se activa al momento y tus datos siguen ahí.</li>
+    </ol>
+  </section>
+
+  <section class="preguntas ancho" id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      <details><summary>¿Necesito Internet para vender?</summary><p>No. Vendes y controlas tu stock sin conexión. Solo hace falta conectarse de vez en cuando para comprobar tu plan.</p></details>
+      <details><summary>¿Pierdo mis datos si se vence mi plan?</summary><p>No. Puedes ver y exportar todo lo que registraste. Para hacer ventas nuevas con tu cuenta, renuevas tu plan.</p></details>
+      <details><summary>¿En cuántos equipos lo puedo usar?</summary><p>Cada plan indica cuántos equipos incluye. Si cambias de celular, escríbenos y te ayudamos a pasar tu plan.</p></details>
+      <details><summary>¿Emite boletas o facturas electrónicas?</summary><p>No. Los comprobantes de Cajazo son internos y no reemplazan a los electrónicos.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="toldo" aria-hidden="true"></div><div class="ancho"><p><strong>Cajazo</strong> es un producto de Runia.</p>
+  <p><a href="mailto:runia.software@gmail.com">runia.software@gmail.com</a><a href="privacidad.html">Privacidad</a></p></div></footer>
+
+<script>
+// ── Lo único que necesitas cambiar ──────────────────────────────
+const AJUSTES = {
+  whatsapp: '',   // con código de país y sin espacios, ej. 519XXXXXXXX. Vacío: usa el correo.
+  descarga: '',   // enlace de Google Play cuando esté publicada. Vacío: no se muestra el botón.
+  correo: 'runia.software@gmail.com',
+  planes: 'https://runia-api.up.railway.app/api/v1/app/plans?product=cajazo',
+};
+// ────────────────────────────────────────────────────────────────
+const $ = (id) => document.getElementById(id);
+const enlace = (texto) => AJUSTES.whatsapp
+  ? `https://wa.me/${AJUSTES.whatsapp}?text=${encodeURIComponent(texto)}`
+  : `mailto:${AJUSTES.correo}?subject=Cajazo&body=${encodeURIComponent(texto)}`;
+document.querySelectorAll('[data-contacto]').forEach((a) => { a.href = enlace(a.dataset.contacto); });
+if (AJUSTES.descarga) {
+  const boton = document.querySelector('[data-descarga]');
+  boton.href = AJUSTES.descarga; boton.hidden = false;
+  document.querySelector('[data-ver-planes]').classList.add('suave');
+}
+
+const dinero = (centimos, moneda) => (moneda === 'PEN' ? 'S/' : moneda) + ' ' +
+  (centimos / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const CADA = { monthly: 'al mes', yearly: 'al año', once: 'pago único' };
+const crea = (tipo, texto, clase) => {
+  const e = document.createElement(tipo);
+  if (texto) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+};
+
+function boleta(plan) {
+  const caja = crea('div', '', 'boleta de-plan'), hoja = crea('article');
+  const nombre = /^plan/i.test(plan.name) ? plan.name : `Plan ${plan.name}`;
+  const precio = dinero(plan.price_minor, plan.currency), cada = CADA[plan.cycle] ?? '';
+  hoja.append(crea('h3', nombre), crea('p', precio, 'precio'), crea('p',
+    cada + (plan.cycle === 'yearly' ? `, equivale a ${dinero(Math.round(plan.price_minor / 12), plan.currency)} al mes` : ''), 'cada'));
+  const lista = crea('dl');
+  for (const [que, cuanto] of [['Ventas', 'sin límite'], ['Productos', 'sin límite'], ['Equipos', `${plan.devices}`]]) {
+    const linea = crea('div'); linea.append(crea('dt', que), crea('dd', cuanto)); lista.append(linea);
+  }
+  hoja.append(lista);
+  if (plan.features?.length) {
+    const extras = crea('ul'); plan.features.forEach((f) => extras.append(crea('li', f))); hoja.append(extras);
+  }
+  const pie = crea('p', '', 'pie'), pedir = crea('a', 'Pedir este plan', 'boton');
+  pedir.href = enlace(`Hola, quiero el ${nombre} de Cajazo (${precio} ${cada}).`);
+  pedir.setAttribute('aria-label', `Pedir ${nombre}`);
+  pie.append(pedir); hoja.append(pie); caja.append(hoja);
+  return caja;
+}
+
+const espera = (ms) => new Promise((listo) => setTimeout(listo, ms));
+async function leer() {
+  // El servidor duerme cuando nadie lo usa: se le da tiempo a despertar.
+  for (let intento = 0; intento < 4; intento++) {
+    if (intento) await espera(3000);
+    const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 15000);
+    try {
+      const r = await fetch(AJUSTES.planes, { signal: corte.signal, headers: { Accept: 'application/json' } });
+      if (r.ok) return (await r.json()).plans;
+    } catch { /* Se intenta otra vez. */ } finally { clearTimeout(reloj); }
+  }
+  return null;
+}
+async function mostrar() {
+  const lista = $('lista');
+  lista.setAttribute('aria-busy', 'true'); $('otra-vez').hidden = true;
+  $('estado-titulo').textContent = 'Buscando los planes'; $('estado-texto').textContent = 'Tarda unos segundos.';
+  const planes = await leer();
+  lista.setAttribute('aria-busy', 'false');
+  if (planes?.length) { $('estado').remove(); lista.append(...planes.map(boleta)); return; }
+  $('estado-titulo').textContent = planes ? 'Pregunta por tu plan' : 'No pudimos cargar los precios';
+  $('estado-texto').textContent = planes ? 'Escríbenos y te decimos cuál le conviene a tu negocio.' : 'Revisa tu conexión y vuelve a intentar, o escríbenos.';
+  $('otra-vez').hidden = !!planes;
+}
+$('otra-vez').onclick = mostrar;
+mostrar();
+</script>
+</body>
+</html>
