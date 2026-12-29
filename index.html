@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cajazo: ventas, inventario y caja para tu negocio</title>
+<title>Cajita: ventas, inventario y caja para tu negocio</title>
 <meta name="description" content="Vende, controla tu inventario y cuadra tu caja desde el celular, incluso sin Internet. Pruébalo 15 días gratis.">
-<meta property="og:title" content="Cajazo: ventas, inventario y caja para tu negocio">
+<meta property="og:title" content="Cajita: ventas, inventario y caja para tu negocio">
 <meta property="og:description" content="Funciona sin Internet. Pruébalo 15 días gratis.">
 <meta property="og:image" content="https://cajazo.runia-software.workers.dev/img/compartir.png">
 <meta name="theme-color" content="#3db9ff">
@@ -16,38 +16,55 @@
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="barra">
   <div class="ancho">
-    <a class="marca" href="./"><img src="img/icono.png" alt="" width="40" height="40">Cajazo</a>
-    <nav aria-label="Principal"><a href="#funciones">Funciones</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
+    <a class="marca" href="./"><img src="img/icono.png" alt="" width="40" height="40">Cajita</a>
+    <nav aria-label="Principal"><a href="#dia">Cómo funciona</a><a href="#funciones">Funciones</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
   </div>
 </header>
 <div class="toldo" aria-hidden="true"></div>
 
 <main id="contenido">
-  <section class="portada ancho">
-    <div>
-      <h1>Tu tienda ordenada, desde el celular</h1>
-      <p class="guia">Cobra, controla tu stock y cuadra tu caja. Sigue funcionando cuando se va el Internet.</p>
-      <p class="acciones"><a class="boton" data-descarga hidden>Descargar Cajazo</a><a class="boton" href="#planes" data-ver-planes>Ver planes</a><a class="boton suave" data-contacto="Hola, quiero saber más sobre Cajazo.">Escríbenos</a></p>
-      <p class="nota">Los primeros 15 días son gratis y con todas las funciones.</p>
-    </div>
-    <figure class="celular"><img src="img/ventas.webp" width="720" height="1280" alt="Punto de venta de Cajazo con productos, precios y stock"></figure>
-  </section>
-
-  <section class="funciones" id="funciones">
+  <section class="portada">
     <div class="ancho">
-      <h2>Lo que haces todos los días, en un solo lugar</h2>
-      <div class="vitrina">
-        <article><figure class="celular corto"><img loading="lazy" src="img/inventario.webp" width="720" height="1280" alt="Inventario con existencias y lotes"></figure>
-          <h3>Inventario</h3><p>Productos con foto, código de barras, variantes, lotes y vencimientos. Te avisa cuando algo se está acabando.</p></article>
-        <article><figure class="celular corto"><img loading="lazy" src="img/caja.webp" width="720" height="1280" alt="Cuadre de caja con el efectivo esperado"></figure>
-          <h3>Caja</h3><p>Abre tu turno, registra ingresos y retiros, y al cerrar compara lo contado con lo que debería haber.</p></article>
-        <article><figure class="celular corto"><img loading="lazy" src="img/reportes.webp" width="720" height="1280" alt="Reportes de ventas y ganancia"></figure>
-          <h3>Reportes</h3><p>Mira cuánto vendiste, cuánto ganaste y con qué te pagaron: efectivo, Yape, Plin o tarjeta.</p></article>
+      <div class="dice">
+        <h1>Tu tienda ordenada, desde el celular</h1>
+        <p class="guia">Cobra, controla tu stock, anota el fiado y cuadra tu caja. Aunque se vaya el Internet.</p>
+        <p class="acciones"><a class="boton" data-descarga hidden>Descargar Cajita</a><a class="boton" data-ver-planes data-contacto="Hola, quiero probar Cajita en mi negocio.">Probar 15 días gratis</a><a class="boton suave" href="#dia">Ver cómo funciona</a></p>
       </div>
-      <p class="ademas">También puedes vender a crédito y anotar abonos, hacer cotizaciones, vender por peso y usar impresoras de recibos.</p>
+      <div class="escena">
+        <img class="cajita" src="img/cajita-saluda.svg" width="134" height="138" alt="Cajita, la caja con toldo y lazo, saludando desde el mostrador">
+        <figure class="celular"><img src="img/ventas.webp" width="720" height="1280" alt="Punto de venta de Cajita con productos, precios y stock"></figure>
+        <img class="cosas" src="img/mostrador.svg" width="300" height="150" alt="">
+      </div>
+    </div>
+    <div class="mesa" aria-hidden="true"></div>
+  </section>
+
+  <section class="dia ancho" id="dia">
+    <div class="intro"><h2>Un día en tu tienda con Cajita</h2><p class="guia">Lo mismo que ya haces con el cuaderno, sin sacar cuentas.</p></div>
+    <div class="jornada">
+      <ol><li data-vista="0"><time>7:05</time><div><h3>Abres tu caja</h3><p>Anotas con cuánto efectivo empiezas. Durante el día registras ingresos, gastos y retiros.</p><figure class="celular corto"><img loading="lazy" src="img/caja.webp" width="720" height="1280" alt="Cuadre de caja con el efectivo esperado" style="object-position:0 0%"></figure></div></li><li data-vista="1"><time>10:20</time><div><h3>Escaneas y cobras</h3><p>Apuntas al código de barras y el producto entra solo. Eliges efectivo, Yape, Plin o tarjeta y ves el vuelto exacto.</p><figure class="celular corto"><img loading="lazy" src="img/ventas.webp" width="720" height="1280" alt="Punto de venta con productos, precios y stock" style="object-position:0 0%"></figure></div></li><li data-vista="2"><time>13:15</time><div><h3>Se está acabando el arroz</h3><p>Cada venta baja tu stock. Cuando queda poco te avisa, para que pidas antes de quedarte sin nada.</p><figure class="celular corto"><img loading="lazy" src="img/inventario.webp" width="720" height="1280" alt="Inventario con existencias y lotes" style="object-position:0 40%"></figure></div></li><li data-vista="3"><time>17:40</time><div><h3>Te piden fiado</h3><p>Anotas quién se lo llevó y cuánto debe. Cuando te paga una parte, registras el abono y ves el saldo.</p><figure class="celular corto"><img loading="lazy" src="img/resumen.webp" width="720" height="1280" alt="Resumen del negocio con lo vendido y lo que falta cobrar" style="object-position:0 90%"></figure></div></li><li data-vista="4"><time>21:00</time><div><h3>Cierras y sabes cuánto ganaste</h3><p>Cuentas el efectivo y lo comparas con lo que debería haber. Tus reportes muestran ventas, ganancia y formas de pago.</p><figure class="celular corto"><img loading="lazy" src="img/reportes.webp" width="720" height="1280" alt="Reportes de ventas y ganancia" style="object-position:0 20%"></figure></div></li></ol>
+      <div class="fija" aria-hidden="true"><figure class="celular"><img loading="lazy" src="img/caja.webp" width="720" height="1280" alt="" class=activa><img loading="lazy" src="img/ventas.webp" width="720" height="1280" alt=""><img loading="lazy" src="img/inventario.webp" width="720" height="1280" alt=""><img loading="lazy" src="img/resumen.webp" width="720" height="1280" alt=""><img loading="lazy" src="img/reportes.webp" width="720" height="1280" alt=""></figure></div>
     </div>
   </section>
 
+  <section class="sinred">
+    <div class="ancho">
+      <div><h2>¿Se fue el Internet? Sigues vendiendo</h2>
+        <p class="guia">Tus productos y ventas viven en tu celular. No dependes de la señal para atender a nadie.</p>
+        <p class="guia">Si creas una cuenta, puedes guardar además una copia en la nube y recuperarla en otro equipo.</p></div>
+      <div class="ventas"><p class="senal"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M3 9.500a13 13 0 0 1 18 0M6.500 13a8 8 0 0 1 11 0M10 16.500a3 3 0 0 1 4 0M12 20h.01M4 3l16 18"/></svg>Sin conexión</p>
+        <dl><div><dt>Gaseosa y pan</dt><dd>S/ 12.50</dd></div><div><dt>Arroz extra 1 kg</dt><dd>S/ 4.80</dd></div><div><dt>Leche y azúcar</dt><dd>S/ 8.40</dd></div></dl>
+        <p class="total"><span>Guardado en tu celular</span><strong>S/ 25.70</strong></p><img src="img/cajita-feliz.svg" width="134" height="138" alt=""></div>
+    </div>
+  </section>
+
+  <section class="detalle-todo ancho" id="funciones">
+    <h2>Todo lo que trae</h2>
+    <p class="guia">Para bodegas, minimarkets, librerías, ferreterías, tiendas de ropa y más.</p>
+    <div class="lista"><div><h3>Vender</h3><ul><li>Lector de código de barras con la cámara</li><li>Varios pagos en una sola venta</li><li>Venta por peso y a granel</li><li>Descuentos y cotizaciones</li><li>Recibos por impresora Bluetooth o PDF</li></ul></div><div><h3>Productos</h3><ul><li>Fotos, categorías y marcas</li><li>Variantes: tallas, colores, presentaciones</li><li>Lotes y fechas de vencimiento</li><li>Kardex con cada entrada y salida</li><li>Importa tu lista de productos</li></ul></div><div><h3>Dinero</h3><ul><li>Apertura y cierre de caja</li><li>Ingresos, gastos y retiros</li><li>Avisos de pagos de Yape y Plin en Android</li><li>Ganancia por día, semana o mes</li><li>Reportes en PDF y CSV</li></ul></div><div><h3>Clientes y datos</h3><ul><li>Ventas a crédito y abonos</li><li>Historial de cada venta</li><li>Catálogo en PDF para enviar por WhatsApp</li><li>Copia de seguridad de tu negocio</li><li>Modo claro y oscuro</li></ul></div></div>
+  </section>
+
+  <div class="fondo-planes">
   <section class="planes ancho" id="planes">
     <h2>Planes</h2>
     <p class="guia">Prueba todo por 15 días. Después eliges un plan o sigues en el modo gratis.</p>
@@ -66,9 +83,11 @@
     <ol class="pasos">
       <li><strong>Pide tu plan</strong>Elígelo aquí y escríbenos.</li>
       <li><strong>Recibe tu clave</strong>Te la enviamos cuando se confirme el pago.</li>
-      <li><strong>Escríbela en Cajazo</strong>Se activa al momento y tus datos siguen ahí.</li>
+      <li><strong>Escríbela en Cajita</strong>Se activa al momento y tus datos siguen ahí.</li>
     </ol>
   </section>
+
+  </div>
 
   <section class="preguntas ancho" id="preguntas">
     <h2>Preguntas frecuentes</h2>
@@ -76,14 +95,20 @@
       <details><summary>¿Necesito Internet para vender?</summary><p>No. Vendes y controlas tu stock sin conexión. Solo hace falta conectarse de vez en cuando para comprobar tu plan.</p></details>
       <details><summary>¿Pierdo mis datos si se vence mi plan?</summary><p>No. Puedes ver y exportar todo lo que registraste. Sigues en el modo gratis, con hasta 3 ventas al día, hasta que renueves.</p></details>
       <details><summary>¿En cuántos equipos lo puedo usar?</summary><p>Cada plan indica cuántos equipos incluye. Si cambias de celular, escríbenos y te ayudamos a pasar tu plan.</p></details>
-      <details open><summary>¿Qué datos usa el inicio de sesión con Google?</summary><p>Solo tu nombre, tu correo y tu foto, para crear tu cuenta y reconocerte al entrar. Cajazo no lee tus correos, contactos ni archivos. Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
-      <details><summary>¿Emite boletas o facturas electrónicas?</summary><p>No. Los comprobantes de Cajazo son internos y no reemplazan a los electrónicos.</p></details>
+      <details open><summary>¿Qué datos usa el inicio de sesión con Google?</summary><p>Solo tu nombre, tu correo y tu foto, para crear tu cuenta y reconocerte al entrar. Cajita no lee tus correos, contactos ni archivos. Lee la <a href="privacidad.html">política de privacidad</a>.</p></details>
+      <details><summary>¿Emite boletas o facturas electrónicas?</summary><p>No. Los comprobantes de Cajita son internos y no reemplazan a los electrónicos.</p></details>
     </div>
   </section>
+
+  <section class="cierre"><div class="toldo grande" aria-hidden="true"></div><div class="ancho">
+    <img src="img/cajita-feliz.svg" width="134" height="138" alt="">
+    <div><h2>Deja el cuaderno por 15 días</h2><p class="guia">Pruébala con tus propios productos. Si no te sirve, no pagas nada.</p>
+    <p class="acciones"><a class="boton" data-contacto="Hola, quiero probar Cajita en mi negocio.">Quiero probarla</a></p></div>
+  </div></section>
 </main>
 
-<footer><div class="toldo" aria-hidden="true"></div><div class="ancho"><p><strong>Cajazo</strong> es un producto de Runia.</p>
-  <p><a href="mailto:runia.software@gmail.com">runia.software@gmail.com</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></p></div></footer>
+<footer><div class="ancho"><div><a class="marca" href="./"><img src="img/icono.png" alt="" width="44" height="44">Cajita</a><p>Punto de venta para negocios pequeños.<br>Un producto de Runia.</p></div>
+  <nav aria-label="Pie de página"><a href="mailto:runia.software@gmail.com">runia.software@gmail.com</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></nav></div></footer>
 
 <script>
 // ── Lo único que necesitas cambiar ──────────────────────────────
@@ -97,12 +122,12 @@ const AJUSTES = {
 const $ = (id) => document.getElementById(id);
 const enlace = (texto) => AJUSTES.whatsapp
   ? `https://wa.me/${AJUSTES.whatsapp}?text=${encodeURIComponent(texto)}`
-  : `mailto:${AJUSTES.correo}?subject=Cajazo&body=${encodeURIComponent(texto)}`;
+  : `mailto:${AJUSTES.correo}?subject=Cajita&body=${encodeURIComponent(texto)}`;
 document.querySelectorAll('[data-contacto]').forEach((a) => { a.href = enlace(a.dataset.contacto); });
 if (AJUSTES.descarga) {
   const boton = document.querySelector('[data-descarga]');
   boton.href = AJUSTES.descarga; boton.hidden = false;
-  document.querySelector('[data-ver-planes]').classList.add('suave');
+  document.querySelector('[data-ver-planes]').hidden = true;
 }
 
 const dinero = (centimos, moneda) => (moneda === 'PEN' ? 'S/' : moneda) + ' ' +
@@ -130,7 +155,7 @@ function boleta(plan) {
     const extras = crea('ul'); plan.features.forEach((f) => extras.append(crea('li', f))); hoja.append(extras);
   }
   const pie = crea('p', '', 'pie'), pedir = crea('a', 'Pedir este plan', 'boton');
-  pedir.href = enlace(`Hola, quiero el ${nombre} de Cajazo (${precio} ${cada}).`);
+  pedir.href = enlace(`Hola, quiero el ${nombre} de Cajita (${precio} ${cada}).`);
   pedir.setAttribute('aria-label', `Pedir ${nombre}`);
   pie.append(pedir); hoja.append(pie); caja.append(hoja);
   return caja;
@@ -169,6 +194,16 @@ async function mostrar() {
   $('otra-vez').hidden = !!planes;
 }
 $('otra-vez').onclick = mostrar;
+// El celular muestra la pantalla del momento del día que se está leyendo.
+if ('IntersectionObserver' in window) {
+  const vistas = document.querySelectorAll('.fija img'), momentos = document.querySelectorAll('[data-vista]');
+  const ojo = new IntersectionObserver((vistos) => vistos.forEach((v) => {
+    if (!v.isIntersecting) return;
+    vistas.forEach((img, i) => img.classList.toggle('activa', i === +v.target.dataset.vista));
+    momentos.forEach((m) => m.classList.toggle('ahora', m === v.target));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  momentos.forEach((m) => ojo.observe(m));
+}
 // Solo se piden cuando la persona se acerca a esta parte.
 if ('IntersectionObserver' in window) {
   new IntersectionObserver((vistos, ojo) => {
