@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cajazo.runia-software.workers.dev/sitemap.xml
